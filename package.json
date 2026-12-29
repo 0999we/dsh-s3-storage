@@ -1,0 +1,63 @@
+{
+  "name": "dsh-s3-storage",
+  "version": "0.1.0",
+  "description": "S3-compatible object storage for DeepSeek Harness: upload files/folders and get links from AI tools, with a settings UI.",
+  "type": "module",
+  "main": "lib/index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/0999we/dsh-s3-storage.git"
+  },
+  "homepage": "https://github.com/0999we/dsh-s3-storage#readme",
+  "bugs": {
+    "url": "https://github.com/0999we/dsh-s3-storage/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "s3",
+    "object-storage",
+    "upload"
+  ],
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "locale",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node ./build.mjs",
+    "test": "node ./test/run-tests.mjs"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1198.0",
+    "@aws-sdk/s3-request-presigner": "^3.1198.0",
+    "cordis": "^4.0.0-rc.16"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime"
+      ],
+      "platform": "web"
+    }
+  },
+  "license": "MIT"
+}

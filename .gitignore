@@ -1,0 +1,8 @@
+node_modules/
+*.tgz
+*.log
+coverage/
+test-results/
+.DS_Store
+Thumbs.db
+.vscode/

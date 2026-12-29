@@ -1,0 +1,3 @@
+- insert:
+    - id: s3-storage
+      name: dsh-s3-storage
